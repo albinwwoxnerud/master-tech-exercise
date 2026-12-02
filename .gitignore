@@ -1,0 +1,11 @@
+# Local tools and unpacked evaluation output
+/tools/
+/evosuite-report/
+/eval/results/
+/eval/scripts/__pycache__/
+/openpdf-1.3.43/openpdf/src/test/java/**/*_ESTest*.java
+/openpdf-1.3.43/openpdf/cp.txt
+/openpdf-1.3.43/openpdf/cp-test.txt
+/openpdf-1.3.43/openpdf/jacoco.exec
+/openpdf-1.3.43/**/target/
+/1337.txt

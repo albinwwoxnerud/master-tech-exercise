@@ -1,0 +1,12 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.da231x.TargetClassesStaticAnalysis
+displayName: CommonStaticAnalysis on DA231X target classes
+description: >-
+  Applies org.openrewrite.staticanalysis.CommonStaticAnalysis strictly to the
+  four target classes in com.lowagie.text.pdf for the DA231X evaluation.
+preconditions:
+  - org.openrewrite.FindSourceFiles:
+      filePattern: "**/com/lowagie/text/pdf/{Barcode128,BarcodeEAN,ByteBuffer,PRTokeniser}.java"
+recipeList:
+  - org.openrewrite.staticanalysis.CommonStaticAnalysis
