@@ -76,8 +76,8 @@ public class ByteBuffer extends OutputStream {
      * If <CODE>true</CODE> always output floating point numbers with 6 decimal digits. If <CODE>false</CODE> uses the
      * faster, although less precise, representation.
      */
-    public static boolean HIGH_PRECISION = false;
-    private static int byteCacheSize = 0;
+    public static boolean HIGH_PRECISION;
+    private static int byteCacheSize;
     private static byte[][] byteCache = new byte[byteCacheSize][];
     /**
      * The count of bytes in the buffer.
@@ -137,13 +137,10 @@ public class ByteBuffer extends OutputStream {
 
     public static void fillCache(int decimals) {
         int step = 1;
-        switch (decimals) {
-            case 0:
-                step = 100;
-                break;
-            case 1:
-                step = 10;
-                break;
+        if (decimals == 0) {
+            step = 100;
+        } else if (decimals == 1) {
+            step = 10;
         }
         for (int i = 1; i < byteCacheSize; i += step) {
             if (byteCache[i] != null) {
@@ -276,7 +273,7 @@ public class ByteBuffer extends OutputStream {
                         if (v % 100 != 0) {
                             buf.append((byte) ((v / 10) % 10 + ZERO));
                             if (v % 10 != 0) {
-                                buf.append((byte) ((v) % 10 + ZERO));
+                                buf.append((byte) (v % 10 + ZERO));
                             }
                         }
                     }

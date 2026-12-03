@@ -250,26 +250,26 @@ public class BarcodeEAN extends Barcode {
      * @param text the code to convert. It must have 12 numeric characters
      * @return the 8 converted digits or <CODE>null</CODE> if the code could not be converted
      */
-    static public String convertUPCAtoUPCE(String text) {
+    public static String convertUPCAtoUPCE(String text) {
         if (text.length() != 12 || !(text.startsWith("0") || text.startsWith("1"))) {
             return null;
         }
-        if (text.substring(3, 6).equals("000") || text.substring(3, 6).equals("100")
-                || text.substring(3, 6).equals("200")) {
-            if (text.substring(6, 8).equals("00")) {
+        if ("000".equals(text.substring(3, 6)) || "100".equals(text.substring(3, 6))
+                || "200".equals(text.substring(3, 6))) {
+            if ("00".equals(text.substring(6, 8))) {
                 return text.substring(0, 1) + text.substring(1, 3) + text.substring(8, 11) + text.substring(3, 4)
                         + text.substring(11);
             }
-        } else if (text.substring(4, 6).equals("00")) {
-            if (text.substring(6, 9).equals("000")) {
+        } else if ("00".equals(text.substring(4, 6))) {
+            if ("000".equals(text.substring(6, 9))) {
                 return text.substring(0, 1) + text.substring(1, 4) + text.substring(9, 11) + "3" + text.substring(11);
             }
-        } else if (text.substring(5, 6).equals("0")) {
-            if (text.substring(6, 10).equals("0000")) {
+        } else if ("0".equals(text.substring(5, 6))) {
+            if ("0000".equals(text.substring(6, 10))) {
                 return text.substring(0, 1) + text.substring(1, 5) + text.substring(10, 11) + "4" + text.substring(11);
             }
         } else if (text.charAt(10) >= '5') {
-            if (text.substring(6, 10).equals("0000")) {
+            if ("0000".equals(text.substring(6, 10))) {
                 return text.substring(0, 1) + text.substring(1, 6) + text.substring(10, 11) + text.substring(11);
             }
         }
@@ -382,7 +382,7 @@ public class BarcodeEAN extends Barcode {
             code[k] = _code.charAt(k) - '0';
         }
         byte[] bars = new byte[TOTALBARS_UPCE];
-        boolean flip = (code[0] != 0);
+        boolean flip = code[0] != 0;
         int pb = 0;
         bars[pb++] = 1;
         bars[pb++] = 1;
@@ -781,8 +781,6 @@ public class BarcodeEAN extends Barcode {
         for (int k = width; k < pix.length; k += width) {
             System.arraycopy(pix, 0, pix, k, width);
         }
-        Image img = canvas.createImage(new MemoryImageSource(width, height, pix, 0, width));
-
-        return img;
+        return canvas.createImage(new MemoryImageSource(width, height, pix, 0, width));
     }
 }

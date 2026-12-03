@@ -120,11 +120,11 @@ public class PRTokeniser implements AutoCloseable {
     }
 
     public static boolean isWhitespace(int ch) {
-        return (ch == 0 || ch == 9 || ch == 10 || ch == 12 || ch == 13 || ch == 32);
+        return ch == 0 || ch == 9 || ch == 10 || ch == 12 || ch == 13 || ch == 32;
     }
 
     public static boolean isDelimiter(int ch) {
-        return (ch == '(' || ch == ')' || ch == '<' || ch == '>' || ch == '[' || ch == ']' || ch == '/' || ch == '%');
+        return ch == '(' || ch == ')' || ch == '<' || ch == '>' || ch == '[' || ch == ']' || ch == '/' || ch == '%';
     }
 
     public static boolean isDelimiterWhitespace(int ch) {
@@ -160,7 +160,7 @@ public class PRTokeniser implements AutoCloseable {
             if (!tk.nextToken()) {
                 return null;
             }
-            if (!tk.getStringValue().equals("obj")) {
+            if (!"obj".equals(tk.getStringValue())) {
                 return null;
             }
             return new int[]{num, gen};
@@ -307,7 +307,7 @@ public class PRTokeniser implements AutoCloseable {
                     break;
                 }
                 default: {
-                    if (type != TK_OTHER || !stringValue.equals("R")) {
+                    if (type != TK_OTHER || !"R".equals(stringValue)) {
                         file.seek(ptr);
                         type = TK_NUMBER;
                         stringValue = n1;

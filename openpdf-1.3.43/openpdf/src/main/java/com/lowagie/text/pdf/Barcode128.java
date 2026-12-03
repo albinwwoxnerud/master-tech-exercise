@@ -822,9 +822,7 @@ public class Barcode128 extends Barcode {
         for (int k = fullWidth; k < pix.length; k += fullWidth) {
             System.arraycopy(pix, 0, pix, k, fullWidth);
         }
-        Image img = canvas.createImage(new MemoryImageSource(fullWidth, height, pix, 0, fullWidth));
-
-        return img;
+        return canvas.createImage(new MemoryImageSource(fullWidth, height, pix, 0, fullWidth));
     }
 
     /**
@@ -859,7 +857,7 @@ public class Barcode128 extends Barcode {
                     sai = "0" + sai;
                 }
                 idx = code.indexOf('(', end);
-                int next = (idx < 0 ? code.length() : idx);
+                int next = idx < 0 ? code.length() : idx;
                 ret += sai + code.substring(end + 1, next);
                 if (len < 0) {
                     if (idx >= 0) {
